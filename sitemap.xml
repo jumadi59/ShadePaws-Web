@@ -6,6 +6,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://shadepaws.jumboxstudio.com/id/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shadepaws.jumboxstudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shadepaws.jumboxstudio.com/en/"/>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -13,26 +14,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shadepaws.jumboxstudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://shadepaws.jumboxstudio.com/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shadepaws.jumboxstudio.com/en/"/>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://shadepaws.jumboxstudio.com/id/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://shadepaws.jumboxstudio.com/en/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://shadepaws.jumboxstudio.com/id/terms/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://shadepaws.jumboxstudio.com/en/terms/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://shadepaws.jumboxstudio.com/press/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

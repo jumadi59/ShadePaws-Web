@@ -1875,7 +1875,7 @@ h4,
   padding-left: 22px;
 }
 
-.legal-card a {
+.legal-card a:not(.btn) {
   color: #1f5ca8;
   font-weight: 700;
 }
