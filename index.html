@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shade Paws — Cozy 3D Cat &amp; Shadow Puzzle by Jumbox Studio</title>
+  <meta name="description" content="Putar matahari, geser bayangan, bantu Umbra pulang. Turn the sun, shape the shadows, guide Umbra home. Coming Soon on Android, iOS &amp; PC.">
+  <link rel="alternate" hreflang="id" href="./id/">
+  <link rel="alternate" hreflang="en" href="./en/">
+  <link rel="alternate" hreflang="x-default" href="./en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shade Paws — Cozy 3D Cat &amp; Shadow Puzzle">
+  <meta property="og:description" content="Turn the sun, shape the shadows, guide Umbra home. Coming Soon on Android, iOS &amp; PC.">
+  <meta property="og:image" content="./assets/img/og-card-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var langs = navigator.languages || [navigator.language || ""];
+        var isId = langs.some(function (l) {
+          return String(l).toLowerCase().indexOf("id") === 0 || String(l).toLowerCase().indexOf("ms") === 0;
+        });
+        window.location.replace(isId ? "./id/" : "./en/");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="hero" style="min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;">
+  <main class="container" style="max-width: 540px; text-align: center;">
+    <img src="./assets/img/logo-shade-paws.webp" alt="Shade Paws" width="320" height="170" class="hero-logo" style="margin-inline: auto;">
+    <h1 class="heading-game" style="font-size: 1.5rem; margin-bottom: 12px;">Pilih Bahasa / Choose Language</h1>
+    <p style="color: var(--text-light-muted); margin-bottom: 24px;">
+      Putar matahari, geser bayangan, bantu Umbra pulang.<br>
+      Turn the sun, shape the shadows, guide Umbra home.
+    </p>
+    <div class="hero-ctas" style="justify-content: center;">
+      <a class="btn btn--amber" href="./id/">Bahasa Indonesia</a>
+      <a class="btn btn--blue" href="./en/">English</a>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.9rem; color: var(--text-light-muted);">
+      <a href="./press/" style="color: #ffe394;">Press Kit</a> ·
+      <a href="./id/privacy/" style="color: #ffe394;">Kebijakan Privasi</a> ·
+      <a href="./en/privacy/" style="color: #ffe394;">Privacy Policy</a>
+    </p>
+  </main>
+</body>
+</html>

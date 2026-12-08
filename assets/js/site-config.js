@@ -1,0 +1,33 @@
+/**
+ * Shade Paws Landing Page — Central Configuration
+ *
+ * Update links and `releaseStage` here when store pages go live:
+ * - "coming-soon": shows pre-release badges & active links if provided
+ * - "released":    switches CTA copy to live download / play labels
+ */
+window.SHADEPAWS_CONFIG = {
+  releaseStage: "coming-soon",
+  trailerYoutubeId: "5l8VpNNWCjc",
+  trailerYoutubeUrl: "https://youtu.be/5l8VpNNWCjc",
+  packageId: "com.jumboxstudio.game.shadepaws",
+  contactEmail: "jum4di59@gmail.com",
+  studioName: "Jumbox Studio",
+  stats: {
+    levels: 60,
+    worlds: 4,
+  },
+  // Leave empty ("") while store listing is not yet published.
+  // Once published, paste the full https:// URL and buttons become active automatically!
+  stores: {
+    googlePlay: "",
+    steam: "",
+    appStore: "",
+    itch: "",
+  },
+  socials: {
+    youtube: "https://youtu.be/5l8VpNNWCjc",
+    instagram: "",
+    tiktok: "",
+    x: "",
+  },
+};
