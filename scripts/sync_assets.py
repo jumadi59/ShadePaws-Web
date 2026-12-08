@@ -323,7 +323,7 @@ def sync_all() -> None:
         (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/03_jembatan.jpg", "02-jembatan.webp"),
         (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/04_es.jpg", "03-es.webp"),
         (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/05_kaca.jpg", "04-kaca.webp"),
-        (GAME_ROOT / "Recordings/Trailer1/landscape/00875.jpg", "05-sungai.webp"),
+        (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/06_sungai.jpg", "05-sungai.webp"),
         (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/07_benteng.jpg", "06-benteng.webp"),
         (GAME_ROOT / "ArtSource/Store/Final/Steam/screenshots/id/08_menara.jpg", "07-menara.webp"),
         (GAME_ROOT / "ArtSource/Store/Final/Master/KeyArt_Landscape_3840x2160.jpg", "08-umbra.webp"),

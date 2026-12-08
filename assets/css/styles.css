@@ -1201,6 +1201,7 @@ h4,
   position: absolute;
   top: -16px;
   right: 16px;
+  z-index: 2; /* above the screenshot, which comes later in the markup */
   width: 52px;
   height: 52px;
   filter: drop-shadow(0 5px 8px rgba(27, 35, 82, 0.35));
