@@ -1891,6 +1891,7 @@ h4,
 /* Press Kit Grid */
 .press-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   padding: 48px 0 72px;
 }
@@ -1933,7 +1934,7 @@ h4,
 .press-asset-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   margin-top: 16px;
 }
 
@@ -1972,15 +1973,110 @@ h4,
    Scroll Reveal & Reduced Motion
    ========================================================================== */
 
-.reveal {
+.js-reveal .reveal {
   opacity: 0;
   transform: translateY(14px);
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+/* ==========================================================================
+   Touch targets & narrow phones
+   ========================================================================== */
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.video-toggle-btn,
+.tab-pill {
+  min-height: 44px;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 5px 0;
+}
+
+/* Long package IDs and email addresses must not widen the page */
+code,
+.press-facts dd,
+.trailer-ext-link,
+.legal-card li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 519px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .nav-actions .btn {
+    white-space: nowrap;
+  }
+  .nav-bar {
+    gap: 8px;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+  .nav-actions .btn--sm {
+    padding-inline: 12px;
+  }
+  .brand-text {
+    font-size: 1.05rem;
+  }
+
+  /* Status pills sit above the diorama instead of covering it */
+  .sun-stage-viewport {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    background: var(--navy-well);
+  }
+  .sun-stage-img {
+    order: 1;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .sun-stage-hud-top {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .sun-stage-controls {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .dial-widget {
+    width: 120px;
+    height: 120px;
+  }
+  .dial-slider-col {
+    width: 100%;
+  }
+  .dial-label-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 429px) {
+  /* The icon keeps the home link; the link's aria-label still names it */
+  .brand-text {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

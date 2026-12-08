@@ -110,23 +110,31 @@
 
     const frameUrl = (idx) => `${basePath}${String(idx).padStart(2, "0")}.webp`;
 
-    // Preload all 26 frames smoothly in the background
-    const cache = new Array(DIAL_META.length);
-    const preloadAll = () => {
-      DIAL_META.forEach((m) => {
-        const pre = new Image();
-        pre.decoding = "async";
-        pre.src = frameUrl(m.i);
-        cache[m.i] = pre;
-      });
+    // The 26 frames are fetched only once the stage is on screen or touched.
+    let frames = null;
+    const loadFrames = () => {
+      if (!frames) {
+        frames = Promise.all(
+          DIAL_META.map(
+            (m) =>
+              new Promise((resolve) => {
+                const pre = new Image();
+                pre.onload = pre.onerror = () => resolve(pre);
+                pre.src = frameUrl(m.i);
+              })
+          )
+        );
+      }
+      return frames;
     };
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(preloadAll, { timeout: 1200 });
-    } else {
-      window.setTimeout(preloadAll, 350);
-    }
 
-    let currentIdx = REDUCED_MOTION ? 25 : 6;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const autoDemo = !REDUCED_MOTION && !saveData && "IntersectionObserver" in window;
+    ["pointerenter", "pointerdown", "focusin"].forEach((type) => {
+      stage.addEventListener(type, loadFrames, { once: true });
+    });
+
+    let currentIdx = autoDemo ? 6 : 25;
     let demoTimer = null;
     let userInteracted = false;
 
@@ -221,19 +229,29 @@
 
     setFrame(currentIdx);
 
-    // Gentle one-time intro sweep toward the solved shadow angle unless reduced motion is set
-    if (!REDUCED_MOTION) {
-      window.setTimeout(() => {
-        if (userInteracted) return;
-        demoTimer = window.setInterval(() => {
-          if (userInteracted || currentIdx >= 25) {
-            if (demoTimer) window.clearInterval(demoTimer);
-            demoTimer = null;
-            return;
-          }
-          setFrame(currentIdx + 1);
-        }, 120);
-      }, 900);
+    // Gentle one-time intro sweep toward the solved shadow angle, once the stage is visible
+    const startDemo = () => {
+      if (userInteracted) return;
+      demoTimer = window.setInterval(() => {
+        if (userInteracted || currentIdx >= 25) {
+          if (demoTimer) window.clearInterval(demoTimer);
+          demoTimer = null;
+          return;
+        }
+        setFrame(currentIdx + 1);
+      }, 120);
+    };
+
+    if (autoDemo) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          io.disconnect();
+          loadFrames().then(() => window.setTimeout(startDemo, 400));
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(stage);
     }
   }
 
@@ -520,6 +538,8 @@
       { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
     );
 
+    // Content is hidden only when this script is running and can reveal it again.
+    document.documentElement.classList.add("js-reveal");
     items.forEach((el) => io.observe(el));
   }
 

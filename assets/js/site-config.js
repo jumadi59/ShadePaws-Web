@@ -10,7 +10,7 @@ window.SHADEPAWS_CONFIG = {
   trailerYoutubeId: "5l8VpNNWCjc",
   trailerYoutubeUrl: "https://youtu.be/5l8VpNNWCjc",
   packageId: "com.jumboxstudio.game.shadepaws",
-  contactEmail: "jum4di59@gmail.com",
+  contactEmail: "support@jumboxstudio.com",
   studioName: "Jumbox Studio",
   stats: {
     levels: 60,
@@ -25,7 +25,7 @@ window.SHADEPAWS_CONFIG = {
     itch: "",
   },
   socials: {
-    youtube: "https://youtu.be/5l8VpNNWCjc",
+    youtube: "https://www.youtube.com/@Jumbox.Studio",
     instagram: "",
     tiktok: "",
     x: "",

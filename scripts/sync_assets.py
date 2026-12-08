@@ -237,6 +237,7 @@ def sync_all() -> None:
     shutil.copy2(GAME_ROOT / "ArtSource/Store/Final/Desktop/icon/png/ShadePaws_32.png", IMG / "favicon-32.png")
     save_png(GAME_ROOT / "ArtSource/Icon/Store/AppStore_Icon_1024.png", IMG / "apple-touch-icon.png", 180)
     shutil.copy2(GAME_ROOT / "ArtSource/Icon/Store/GooglePlay_Icon_512.png", IMG / "icon-512.png")
+    save_png(IMG / "icon-512.png", IMG / "icon-96.png", 96)
 
     # 3. Logos & Studio branding
     save_webp(GAME_ROOT / "ArtSource/Store/Final/Master/Logo_Transparent.png", IMG / "logo-shade-paws.webp", 960, quality=90)
