@@ -1,6 +1,6 @@
 # Shade Paws — Official Landing Page
 
-Situs statis resmi untuk **Shade Paws** karya **Jumbox Studio**, dipisahkan dari repositori Unity `ShadePaws` agar build game tetap bersih dan situs dapat di-deploy langsung ke GitHub Pages, Cloudflare Pages, atau Netlify tanpa proses build tambahan.
+Situs statis resmi untuk **Shade Paws** karya **Jumbox Studio**, dipisahkan dari repositori Unity `ShadePaws` agar build game tetap bersih dan situs dapat di-deploy langsung ke Cloudflare tanpa proses build tambahan.
 
 ## Fitur Utama
 
@@ -47,5 +47,4 @@ Skrip memerlukan Python dengan `Pillow` dan `imageio-ffmpeg`.
 
 Seluruh tautan internal memakai path relatif sehingga langsung berjalan baik di root domain maupun subpath (mis. `https://jumadi59.github.io/ShadePaws-Web/`).
 
-- **GitHub Pages:** push repo ini ke GitHub, lalu aktifkan **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**. Bila memakai custom domain, salin `CNAME.example` menjadi `CNAME` dan isi domain Anda, lalu perbarui domain di `robots.txt` dan `sitemap.xml`.
-- **Cloudflare Pages / Netlify:** sambungkan repo, kosongkan perintah build, dan set direktori output ke `.` (root).
+- **Cloudflare Workers (`shadepaws-web`):** setiap push ke `main` dibangun dan diterbitkan otomatis ke `https://shadepaws.jumboxstudio.com/`. Pengaturannya ada di `wrangler.jsonc`; berkas yang tidak ikut diterbitkan didaftar di `.assetsignore`. GitHub Pages tidak dipakai.
