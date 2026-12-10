@@ -613,3 +613,9 @@ code, .press-facts dd, .trailer-ext-link, .legal-card li { overflow-wrap: anywhe
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .btn, .trailer-poster, .world-shot-wrap img, .gallery-tile, .gallery-tile img, .step-card, .mech-card, .feature-card, .world-plaque { transition: none !important; }
 }
+
+/* Inline SVG icons (replace text emoji) */
+.ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-fill{fill:currentColor;stroke:none}
+.ico-ext{width:.9em;height:.9em;margin-left:.15em;vertical-align:-.1em}
+.feature-icon .ico{width:1.7rem;height:1.7rem;color:var(--accent,#ffc83d)}

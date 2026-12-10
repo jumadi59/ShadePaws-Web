@@ -40,11 +40,18 @@
     { i: 25, az: 270, el: 25, safe: true },
   ];
 
+  const ICON = {
+    moon: "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/></svg>",
+    sun: "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>",
+    play: "<svg class=\"ico ico-fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.5v13l11-6.5z\"/></svg>",
+    pause: "<svg class=\"ico ico-fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/></svg>",
+  };
+
   const TEXT = {
     id: {
       angle: (az, el) => `Arah ${az}° · Tinggi ${el}°`,
-      safe: "☾ Jalur teduh terbuka!",
-      bright: "☀ Terlalu terang · Putar matahari",
+      safe: "Jalur teduh terbuka!",
+      bright: "Terlalu terang · Putar matahari",
       play: "Putar",
       pause: "Jeda",
       visitStore: "Buka Toko",
@@ -54,8 +61,8 @@
     },
     en: {
       angle: (az, el) => `Azimuth ${az}° · Elev ${el}°`,
-      safe: "☾ Shady path unlocked!",
-      bright: "☀ Too bright · Turn the sun",
+      safe: "Shady path unlocked!",
+      bright: "Too bright · Turn the sun",
       play: "Play",
       pause: "Pause",
       visitStore: "Open Store",
@@ -166,7 +173,7 @@
       if (slider && Number(slider.value) !== clamped) slider.value = String(clamped);
       if (readout) readout.textContent = TEXT.angle(meta.az, meta.el);
       if (statusPill) {
-        statusPill.textContent = meta.safe ? TEXT.safe : TEXT.bright;
+        statusPill.innerHTML = (meta.safe ? ICON.moon : ICON.sun) + " " + (meta.safe ? TEXT.safe : TEXT.bright);
         statusPill.classList.toggle("hud-pill--safe", meta.safe);
         statusPill.classList.toggle("hud-pill--bright", !meta.safe);
       }
@@ -356,7 +363,7 @@
       const syncLabel = () => {
         if (!btn) return;
         const paused = video.paused;
-        btn.textContent = paused ? `▶ ${TEXT.play}` : `❚❚ ${TEXT.pause}`;
+        btn.innerHTML = `${paused ? ICON.play : ICON.pause} ${paused ? TEXT.play : TEXT.pause}`;
         btn.setAttribute("aria-pressed", String(!paused));
       };
 
