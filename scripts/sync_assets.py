@@ -123,9 +123,9 @@ def build_og_card(out_path: Path, tagline: str) -> None:
     canvas.convert("RGB").save(out_path, "JPEG", quality=88, optimize=True)
 
 
-def build_trailer_poster(out_path: Path) -> None:
+def build_trailer_poster(out_path: Path, frame_rel: str = "Recordings/Trailer1/landscape/00190.jpg") -> None:
     """Create a rich 1280x720 poster for the YouTube Trailer 1 embed."""
-    frame_src = GAME_ROOT / "Recordings/Trailer1/landscape/00190.jpg"
+    frame_src = GAME_ROOT / frame_rel
     logo_src = GAME_ROOT / "ArtSource/Store/Final/Master/Logo_Transparent.png"
     with Image.open(frame_src) as bg:
         bg = bg.convert("RGBA").resize((1280, 720), Image.Resampling.LANCZOS)
@@ -250,6 +250,7 @@ def sync_all() -> None:
     save_webp(GAME_ROOT / "ArtSource/Store/Final/Master/KeyArt_Landscape_3840x2160.jpg", IMG / "hero-umbra-landscape.webp", 1600, quality=85)
     save_webp(GAME_ROOT / "ArtSource/Store/Final/Master/KeyArt_Portrait_2160x3840.jpg", IMG / "hero-umbra-portrait.webp", 900, quality=84)
     build_trailer_poster(IMG / "trailer-poster.webp")
+    build_trailer_poster(IMG / "trailer2-poster.webp", "Recordings/Trailer2/landscape/00420.jpg")
 
     # 5. Open Graph Cards (ID & EN)
     build_og_card(IMG / "og-card-id.jpg", "Putar matahari, geser bayangan, bantu Umbra pulang.")

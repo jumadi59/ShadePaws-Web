@@ -277,7 +277,7 @@
       if (!btn) return;
       btn.addEventListener("click", () => {
         box.innerHTML = "";
-        box.appendChild(buildYoutubeIframe(ytId));
+        box.appendChild(buildYoutubeIframe(box.dataset.youtubeId || ytId));
       });
     });
 
@@ -301,7 +301,7 @@
         e.preventDefault();
         lastFocus = trigger;
         modalFrame.innerHTML = "";
-        modalFrame.appendChild(buildYoutubeIframe(ytId));
+        modalFrame.appendChild(buildYoutubeIframe(trigger.dataset.youtubeId || ytId));
         modal.hidden = false;
         document.body.style.overflow = "hidden";
         if (closeBtn) closeBtn.focus();
