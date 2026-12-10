@@ -304,10 +304,11 @@ def sync_all() -> None:
         save_webp(GAME_ROOT / "Assets/ShadePaws/Resources/ChapterMap" / src_name, IMG / "worlds" / dst_name, 420, quality=88)
 
     world_shots = [
-        (GAME_ROOT / "Recordings/Trailer1/landscape/00600.jpg", "world-taman.webp"),
-        (GAME_ROOT / "Recordings/Trailer1/landscape/00875.jpg", "world-sungai.webp"),
-        (GAME_ROOT / "Recordings/Trailer1/landscape/00918.jpg", "world-benteng.webp"),
-        (GAME_ROOT / "Recordings/Trailer1/landscape/00960.jpg", "world-menara.webp"),
+        # Trailer 2 (10 Des): shot dunia_* tanpa HUD dengan dekorasi dunia terbaru; frame tengah tiap shot.
+        (GAME_ROOT / "Recordings/Trailer2/landscape/01015.jpg", "world-taman.webp"),
+        (GAME_ROOT / "Recordings/Trailer2/landscape/01090.jpg", "world-sungai.webp"),
+        (GAME_ROOT / "Recordings/Trailer2/landscape/01165.jpg", "world-benteng.webp"),
+        (GAME_ROOT / "Recordings/Trailer2/landscape/01240.jpg", "world-menara.webp"),
     ]
     for src, dst_name in world_shots:
         save_webp(src, IMG / "worlds" / dst_name, 960, quality=84)
