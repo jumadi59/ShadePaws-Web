@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unduh Shade Paws / Get Shade Paws</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B3D7D">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.jumboxstudio.game.shadepaws"></noscript>
+</head>
+<body class="hero" style="min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;">
+  <main class="container" style="max-width: 540px; text-align: center;">
+    <img src="/assets/img/logo-shade-paws.webp" alt="Shade Paws" width="320" height="170" class="hero-logo" style="margin-inline: auto;">
+    <h1 class="heading-game" style="font-size: 1.5rem; margin-bottom: 12px;" id="title">Mengarahkan ke toko…</h1>
+    <p style="color: var(--text-light-muted); margin-bottom: 24px;" id="note">Memilih toko yang cocok untuk perangkatmu.</p>
+    <div class="hero-ctas" style="justify-content: center; flex-direction: column; align-items: stretch; gap: 12px;">
+      <a class="btn btn--amber" id="gp" href="#">Google Play (Android)</a>
+      <a class="btn btn--blue" id="itch" href="#">itch.io (PC)</a>
+      <a class="btn btn--disabled" id="ios" href="#" aria-disabled="true" tabindex="-1">App Store (iOS): <span id="soon">Segera hadir</span></a>
+    </div>
+  </main>
+  <script src="/assets/js/site-config.js"></script>
+  <script>
+    (function () {
+      var stores = (window.SHADEPAWS_CONFIG || {}).stores || {};
+      var ua = navigator.userAgent || "";
+      var en = !/^id\b/i.test(navigator.language || "id");
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      document.getElementById("gp").href = stores.googlePlay;
+      document.getElementById("itch").href = stores.itch;
+      var ios = document.getElementById("ios");
+      if (stores.appStore) { ios.href = stores.appStore; ios.removeAttribute("aria-disabled"); ios.classList.remove("btn--disabled"); ios.classList.add("btn--navy"); ios.removeAttribute("tabindex"); document.getElementById("soon").textContent = en ? "Download" : "Unduh"; }
+      if (en) {
+        document.documentElement.lang = "en";
+        document.title = "Get Shade Paws";
+        document.getElementById("gp").textContent = "Google Play (Android)";
+        document.getElementById("soon").previousSibling.textContent = "App Store (iOS): ";
+        if (!stores.appStore) document.getElementById("soon").textContent = "Coming soon";
+      }
+      var title = document.getElementById("title"), note = document.getElementById("note");
+      if (isAndroid && stores.googlePlay) {
+        title.textContent = en ? "Opening Google Play…" : "Membuka Google Play…";
+        location.replace(stores.googlePlay);
+      } else if (isIOS && stores.appStore) {
+        title.textContent = en ? "Opening the App Store…" : "Membuka App Store…";
+        location.replace(stores.appStore);
+      } else if (isIOS) {
+        title.textContent = en ? "Coming soon to iPhone" : "Segera hadir di iPhone";
+        note.textContent = en ? "The App Store version isn't out yet. Meanwhile you can play on Android or PC." : "Versi App Store belum tersedia. Sementara itu kamu bisa bermain di Android atau PC.";
+      } else {
+        title.textContent = en ? "Choose your platform" : "Pilih platformmu";
+        note.textContent = en ? "Shade Paws is available on these stores." : "Shade Paws tersedia di toko berikut.";
+      }
+    })();
+  </script>
+</body>
+</html>

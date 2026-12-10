@@ -19,10 +19,10 @@ window.SHADEPAWS_CONFIG = {
   // Leave empty ("") while store listing is not yet published.
   // Once published, paste the full https:// URL and buttons become active automatically!
   stores: {
-    googlePlay: "",
+    googlePlay: "https://play.google.com/store/apps/details?id=com.jumboxstudio.game.shadepaws",
     steam: "",
     appStore: "",
-    itch: "",
+    itch: "https://jumboxstudio.itch.io/shadepaws",
   },
   socials: {
     youtube: "https://www.youtube.com/@Jumbox.Studio",
