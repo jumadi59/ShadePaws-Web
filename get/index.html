@@ -28,10 +28,11 @@
       var ua = navigator.userAgent || "";
       var en = !/^id\b/i.test(navigator.language || "id");
       var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isWindows = /Windows NT/i.test(ua) && !/Android/i.test(ua);
       var isAndroid = /Android/i.test(ua);
       document.getElementById("gp").href = stores.googlePlay;
       var ms = document.getElementById("msstore");
-      if (stores.microsoftStore) { ms.href = stores.microsoftStore; ms.removeAttribute("aria-disabled"); ms.classList.remove("btn--disabled"); ms.classList.add("btn--blue"); ms.removeAttribute("tabindex"); document.getElementById("mssoon").textContent = "Windows"; }
+      if (stores.microsoftStore) { ms.href = stores.microsoftStore; ms.removeAttribute("aria-disabled"); ms.classList.remove("btn--disabled"); ms.classList.add("btn--blue"); ms.removeAttribute("tabindex"); document.getElementById("mssoon").textContent = en ? "Download" : "Unduh"; }
       var ios = document.getElementById("ios");
       if (stores.appStore) { ios.href = stores.appStore; ios.removeAttribute("aria-disabled"); ios.classList.remove("btn--disabled"); ios.classList.add("btn--navy"); ios.removeAttribute("tabindex"); document.getElementById("soon").textContent = en ? "Download" : "Unduh"; }
       if (en) {
@@ -46,6 +47,9 @@
       if (isAndroid && stores.googlePlay) {
         title.textContent = en ? "Opening Google Play…" : "Membuka Google Play…";
         location.replace(stores.googlePlay);
+      } else if (isWindows && stores.microsoftStore) {
+        title.textContent = en ? "Opening the Microsoft Store…" : "Membuka Microsoft Store…";
+        location.replace(stores.microsoftStore);
       } else if (isIOS && stores.appStore) {
         title.textContent = en ? "Opening the App Store…" : "Membuka App Store…";
         location.replace(stores.appStore);
