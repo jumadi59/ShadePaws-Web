@@ -22,7 +22,7 @@ window.SHADEPAWS_CONFIG = {
     googlePlay: "https://play.google.com/store/apps/details?id=com.jumboxstudio.game.shadepaws",
     steam: "",
     appStore: "",
-    itch: "https://jumboxstudio.itch.io/shadepaws",
+    microsoftStore: "",
   },
   socials: {
     youtube: "https://www.youtube.com/@Jumbox.Studio",

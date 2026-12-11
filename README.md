@@ -29,7 +29,7 @@ Lalu buka `http://localhost:8080/id/` atau `http://localhost:8080/en/`.
 
 Edit `assets/js/site-config.js`:
 
-- Isi URL `stores.googlePlay`, `stores.steam`, `stores.appStore`, atau `stores.itch` saat halaman toko sudah aktif. Tombol akan otomatis berubah dari status *Coming Soon* menjadi tombol aktif.
+- Isi URL `stores.googlePlay`, `stores.steam`, `stores.appStore`, atau `stores.microsoftStore` saat halaman toko sudah aktif. Tombol akan otomatis berubah dari status *Coming Soon* menjadi tombol aktif.
 - Ubah `releaseStage` dari `"coming-soon"` ke `"released"` saat rilis penuh.
 - Perbarui `trailerYoutubeId` & `trailerYoutubeUrl` bila ingin mengganti ke Trailer 2 (Rilis Final).
 
