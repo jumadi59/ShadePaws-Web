@@ -2,19 +2,21 @@
  * Shade Paws Landing Page — Central Configuration
  *
  * Update links and `releaseStage` here when store pages go live:
- * - "coming-soon": shows pre-release badges & active links if provided
- * - "released":    switches CTA copy to live download / play labels
+ * - "coming-soon": shows pre-release copy for stores not listed in `releasedStores`
+ * - "released":    switches every store button to live download labels
+ * `releasedStores` lists the stores already live to the public (17 Dec 2026: Google Play, Microsoft Store).
  */
 window.SHADEPAWS_CONFIG = {
   releaseStage: "coming-soon",
+  releasedStores: ["googlePlay", "microsoftStore"],
   trailerYoutubeId: "5l8VpNNWCjc",
   trailerYoutubeUrl: "https://youtu.be/5l8VpNNWCjc",
   packageId: "com.jumboxstudio.game.shadepaws",
   contactEmail: "support@jumboxstudio.com",
   studioName: "Jumbox Studio",
   stats: {
-    levels: 60,
-    worlds: 4,
+    levels: 90,
+    worlds: 5,
   },
   // Leave empty ("") while store listing is not yet published.
   // Once published, paste the full https:// URL and buttons become active automatically!

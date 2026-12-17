@@ -293,13 +293,13 @@ def sync_all() -> None:
     for src_name, dst_name in cosmetic_icons:
         save_webp(GAME_ROOT / "Assets/ShadePaws/Resources/Collection" / src_name, IMG / "icons" / dst_name, 192, quality=90)
 
-    # 7. Four Worlds + Teaser 5th World (Islands + Clean HUD-less Shots from Trailer1!)
+    # 7. Five Worlds (Islands + Clean HUD-less Shots; Teluk Senja dari Unity: WebShotCapture)
     islands = [
         ("TamanAktif.png", "island-taman.webp"),
         ("SungaiAktif.png", "island-sungai.webp"),
         ("BentengAktif.png", "island-benteng.webp"),
         ("MenaraAktif.png", "island-menara.webp"),
-        ("PantaiTerkunci.png", "island-teluk.webp"),
+        ("PantaiAktif.png", "island-teluk.webp"),
     ]
     for src_name, dst_name in islands:
         save_webp(GAME_ROOT / "Assets/ShadePaws/Resources/ChapterMap" / src_name, IMG / "worlds" / dst_name, 420, quality=88)
@@ -310,6 +310,8 @@ def sync_all() -> None:
         (GAME_ROOT / "Recordings/Trailer2/landscape/01090.jpg", "world-sungai.webp"),
         (GAME_ROOT / "Recordings/Trailer2/landscape/01165.jpg", "world-benteng.webp"),
         (GAME_ROOT / "Recordings/Trailer2/landscape/01240.jpg", "world-menara.webp"),
+        # Teluk Senja (17 Des): Unity Editor, Shade Paws -> Aset Toko -> Ambil Bidikan Situs (Recordings/Web/<nama>).
+        (GAME_ROOT / "Recordings/Web/w1/teluk_a.png", "world-teluk.webp"),
     ]
     for src, dst_name in world_shots:
         save_webp(src, IMG / "worlds" / dst_name, 960, quality=84)

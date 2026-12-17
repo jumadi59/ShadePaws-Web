@@ -417,6 +417,15 @@ p { margin: 0 0 1em; }
 .world-meta h3 { font-size: 1.6rem; }
 .world-plaque > p { margin: 0 14px; color: var(--text-muted); }
 @media (min-width: 760px) { .worlds-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+/* Dunia kelima memenuhi satu baris agar susunan dua kolom tidak timpang. */
+.world-plaque--wide { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .world-plaque--wide { flex-direction: row; align-items: center; gap: 28px; }
+  .world-plaque--wide .world-shot-wrap { flex: 1 1 58%; }
+  .world-plaque--wide .world-body { flex: 1 1 42%; padding-right: 14px; }
+  .world-plaque--wide .world-header { margin: 0 0 12px; }
+  .world-plaque--wide .world-meta { padding-top: 0; }
+}
 
 .world-teaser {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;

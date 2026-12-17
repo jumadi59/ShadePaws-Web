@@ -57,6 +57,8 @@
       visitStore: "Buka Toko",
       wishlist: "Tambah Wishlist",
       prereg: "Pra-registrasi",
+      getGooglePlay: "Unduh di Google Play",
+      getMicrosoft: "Dapatkan di Microsoft Store",
       trailerTitle: "Trailer Teaser Shade Paws",
     },
     en: {
@@ -68,6 +70,8 @@
       visitStore: "Open Store",
       wishlist: "Add to Wishlist",
       prereg: "Pre-register",
+      getGooglePlay: "Get it on Google Play",
+      getMicrosoft: "Get it from Microsoft Store",
       trailerTitle: "Shade Paws Teaser Trailer",
     },
   }[LANG];
@@ -504,10 +508,14 @@
         el.removeAttribute("aria-disabled");
         el.classList.remove("btn--disabled");
         el.classList.add(key === "googlePlay" || key === "steam" ? "btn--amber" : "btn--blue");
-        const liveLabel =
-          CFG.releaseStage === "released"
-            ? TEXT.visitStore
-            : key === "steam"
+        const isLive = CFG.releaseStage === "released" || (CFG.releasedStores || []).includes(key);
+        const liveLabel = isLive
+          ? key === "googlePlay"
+            ? TEXT.getGooglePlay
+            : key === "microsoftStore"
+              ? TEXT.getMicrosoft
+              : TEXT.visitStore
+          : key === "steam"
               ? TEXT.wishlist
               : key === "googlePlay"
                 ? TEXT.prereg

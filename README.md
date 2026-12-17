@@ -8,7 +8,7 @@ Situs statis resmi untuk **Shade Paws** karya **Jumbox Studio**, dipisahkan dari
 - **Hero Interaktif Sun-Dial:** 26 frame render Unity asli (`00..25.webp`) yang bereaksi secara real-time saat pengunjung memutar dial matahari atau menggeser slider, menampilkan sudut matahari dan status jalur teduh Umbra.
 - **Teaser Trailer 1 (`https://youtu.be/5l8VpNNWCjc`):** embed YouTube hemat data (`youtube-nocookie.com`) yang baru dimuat saat diklik, baik di bagian Trailer maupun modal dari Hero.
 - **Cara Bermain 3 Langkah:** 3 klip gameplay MP4 tanpa suara (looping, ramah baterai, dan menghormati `prefers-reduced-motion`).
-- **Mekanik, Empat Dunia (Peta Bab), Kenali Umbra & Koleksi, serta Galeri** (tab 16:9 & 9:16 + lightbox).
+- **Mekanik, Lima Dunia (Peta Bab), Kenali Umbra & Koleksi, serta Galeri** (tab 16:9 & 9:16 + lightbox).
 - **Halaman Wajib Toko & AdMob:**
   - Kebijakan Privasi: `/id/privacy/` & `/en/privacy/` (siap untuk Google Play Console & Google AdMob/UMP)
   - Syarat Layanan: `/id/terms/` & `/en/terms/`
@@ -30,7 +30,7 @@ Lalu buka `http://localhost:8080/id/` atau `http://localhost:8080/en/`.
 Edit `assets/js/site-config.js`:
 
 - Isi URL `stores.googlePlay`, `stores.steam`, `stores.appStore`, atau `stores.microsoftStore` saat halaman toko sudah aktif. Tombol akan otomatis berubah dari status *Coming Soon* menjadi tombol aktif.
-- Ubah `releaseStage` dari `"coming-soon"` ke `"released"` saat rilis penuh.
+- Daftarkan toko yang sudah rilis publik di `releasedStores` (sekarang `googlePlay` dan `microsoftStore`); tombolnya berlabel "Unduh di Google Play" dan "Dapatkan di Microsoft Store". Ubah `releaseStage` dari `"coming-soon"` ke `"released"` saat semua toko sudah rilis.
 - Perbarui `trailerYoutubeId` & `trailerYoutubeUrl` bila ingin mengganti ke Trailer 2 (Rilis Final).
 
 ## Menyinkronkan Ulang Aset dari Repo Unity
