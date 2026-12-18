@@ -52,6 +52,15 @@ def save_png(src: Path, dst: Path, max_w: int) -> None:
         im.save(dst, "PNG", optimize=True)
 
 
+def save_jpg(src: Path, dst: Path, max_w: int, quality: int = 88) -> None:
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        if im.width > max_w:
+            h = round(im.height * max_w / im.width)
+            im = im.resize((max_w, h), Image.Resampling.LANCZOS)
+        im.save(dst, "JPEG", quality=quality, optimize=True)
+
+
 def build_og_card(out_path: Path, tagline: str) -> None:
     bg_src = GAME_ROOT / "ArtSource/Store/Final/Master/KeyArt_Landscape_3840x2160.jpg"
     logo_src = GAME_ROOT / "ArtSource/Store/Final/Master/Logo_Transparent.png"
@@ -252,9 +261,10 @@ def sync_all() -> None:
     build_trailer_poster(IMG / "trailer-poster.webp")
     build_trailer_poster(IMG / "trailer2-poster.webp", "Recordings/Trailer2/landscape/00420.jpg")
 
-    # 5. Open Graph Cards (ID & EN)
+    # 5. Open Graph Cards (ID, EN & /get download card)
     build_og_card(IMG / "og-card-id.jpg", "Putar matahari, geser bayangan, bantu Umbra pulang.")
     build_og_card(IMG / "og-card-en.jpg", "Turn the sun, shape the shadows, guide Umbra home.")
+    save_jpg(GAME_ROOT / "ArtSource/Promo/Promo_Tersedia_social_1200x630_en.png", IMG / "og-card-get.jpg", 1200, quality=88)
 
     # 6. Badges & 3D Game Icons (Mechanics + Cosmetics)
     save_webp(GAME_ROOT / "Assets/ShadePaws/Resources/ChapterMap/BadgePawFull.png", IMG / "badge-paw.webp", 160, quality=90)

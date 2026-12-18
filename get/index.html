@@ -3,9 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unduh Shade Paws / Get Shade Paws</title>
+  <title>Download Shade Paws — Android &amp; PC | Jumbox Studio</title>
+  <meta name="description" content="Download Shade Paws, a cozy 3D cat and shadow puzzle game with 90 levels across 5 worlds and no timers. Available now on Google Play (Android) and Microsoft Store (PC); iOS coming soon.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#2B3D7D">
+  <link rel="canonical" href="https://shadepaws.jumboxstudio.com/get/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shade Paws">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:url" content="https://shadepaws.jumboxstudio.com/get/">
+  <meta property="og:title" content="Download Shade Paws — Out Now on Android &amp; PC">
+  <meta property="og:description" content="Turn the sun, shape the shadows, guide Umbra home. 90 cozy 3D diorama puzzles across 5 worlds, no timers. Available on Google Play and Microsoft Store; iOS coming soon.">
+  <meta property="og:image" content="https://shadepaws.jumboxstudio.com/assets/img/og-card-get.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shade Paws — Out now on Google Play and Microsoft Store. 90 puzzles, 5 diorama worlds, no timers.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download Shade Paws — Out Now on Android &amp; PC">
+  <meta name="twitter:description" content="Turn the sun, shape the shadows, guide Umbra home. 90 cozy 3D puzzles across 5 worlds. Available on Google Play and Microsoft Store; iOS coming soon.">
+  <meta name="twitter:image" content="https://shadepaws.jumboxstudio.com/assets/img/og-card-get.jpg">
+  <meta name="twitter:image:alt" content="Shade Paws — Out now on Google Play and Microsoft Store. 90 puzzles, 5 diorama worlds, no timers.">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.jumboxstudio.game.shadepaws"></noscript>
@@ -37,11 +56,13 @@
       if (stores.appStore) { ios.href = stores.appStore; ios.removeAttribute("aria-disabled"); ios.classList.remove("btn--disabled"); ios.classList.add("btn--navy"); ios.removeAttribute("tabindex"); document.getElementById("soon").textContent = en ? "Download" : "Unduh"; }
       if (en) {
         document.documentElement.lang = "en";
-        document.title = "Get Shade Paws";
+        document.title = "Download Shade Paws — Android & PC | Jumbox Studio";
         document.getElementById("gp").textContent = "Google Play (Android)";
         document.getElementById("soon").previousSibling.textContent = "App Store (iOS): ";
         if (!stores.appStore) document.getElementById("soon").textContent = "Coming soon";
         if (!stores.microsoftStore) document.getElementById("mssoon").textContent = "Coming soon";
+      } else {
+        document.title = "Unduh Shade Paws — Android & PC | Jumbox Studio";
       }
       var title = document.getElementById("title"), note = document.getElementById("note");
       if (isAndroid && stores.googlePlay) {
